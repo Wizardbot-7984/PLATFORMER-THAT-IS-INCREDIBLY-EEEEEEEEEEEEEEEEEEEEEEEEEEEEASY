@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Platformer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="ui">
+    <div id="level">Level: 1</div>
+    <div id="controls">Arrows / WASD to move • Space to jump • R to restart</div>
+    <button id="openMenu" class="small">Menu</button>
+  </div>
+
+  <!-- Menu Overlay -->
+  <div id="menuOverlay" class="overlay hidden">
+    <div class="panel">
+      <h3>Level Select</h3>
+      <select id="levelSelect"></select>
+      <div class="row">
+        <button id="btnLoad">Play</button>
+        <button id="btnOpenEditor">Level Editor</button>
+      </div>
+      <div class="row">
+        <button id="btnCloseMenu">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editor Overlay -->
+  <div id="editorOverlay" class="overlay hidden">
+    <div class="panel">
+      <h3>Level Editor</h3>
+      <div id="editorArea">
+        <canvas id="editorCanvas"></canvas>
+        <div id="editorTools">
+          <button class="tool" data-tool="0">Empty</button>
+          <button class="tool" data-tool="1">Block</button>
+          <button class="tool" data-tool="2">Goal</button>
+          <button class="tool" data-tool="3">Spikes</button>
+        </div>
+      </div>
+      <div class="row">
+        <input id="newLevelName" placeholder="Level name" />
+      </div>
+      <div class="row">
+        <button id="btnSaveLevel">Save Level</button>
+        <button id="btnCancelEdit">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="platformer.js"></script>
+</body>
+</html>
